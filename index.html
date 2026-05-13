@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kenya Agri‑Tourism Gems | Benson Maina</title>
+    <!-- Font Awesome 6 & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: #fafcf9;
+            color: #1c2b22;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: auto;
+            padding: 0 24px;
+        }
+
+        /* header */
+        header {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0,0,0,0.04);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            padding: 0.8rem 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #1a5e2c;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .logo i { color: #e6a817; font-size: 2rem; }
+
+        nav a {
+            text-decoration: none;
+            color: #2c3e32;
+            margin-left: 2rem;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        nav a:hover { color: #1a5e2c; }
+
+        /* hero */
+        .hero {
+            background: linear-gradient(120deg, #0d331a 0%, #1e5a2e 100%);
+            color: white;
+            padding: 5rem 0 4rem;
+            text-align: center;
+            border-radius: 0 0 60px 60px;
+            margin-bottom: 3rem;
+        }
+        .hero h1 {
+            font-size: clamp(2.4rem, 6vw, 3.4rem);
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 650px;
+            margin: 0 auto 1.5rem;
+            opacity: 0.92;
+        }
+
+        /* section headings */
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1a5e2c;
+            margin: 3rem 0 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        /* intro text */
+        .intro-text {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem 2.2rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+        }
+
+        /* grid of places */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .place-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.04);
+            transition: transform 0.25s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .place-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 22px 42px rgba(0,0,0,0.08);
+        }
+
+        .card-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .card-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #e6a817;
+            color: #1c2b22;
+            font-weight: 700;
+            font-size: 0.7rem;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+
+        .card-body {
+            padding: 1.6rem 1.8rem 2rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-body h3 {
+            font-size: 1.4rem;
+            font-weight: 650;
+            color: #1a5e2c;
+            margin-bottom: 0.3rem;
+        }
+        .location {
+            color: #5b7062;
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+        }
+        .description {
+            color: #2f4035;
+            margin-bottom: 1rem;
+            flex: 1;
+        }
+
+        .data-point {
+            background: #edf7f0;
+            padding: 0.8rem 1rem;
+            border-radius: 14px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            color: #1a5e2c;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .data-point i { color: #e6a817; }
+
+        .opinion {
+            font-style: italic;
+            border-left: 3px solid #e6a817;
+            padding-left: 1rem;
+            color: #3a4c3e;
+            margin-top: auto;
+        }
+        .opinion strong {
+            color: #1a5e2c;
+            font-style: normal;
+        }
+
+        /* stats */
+        .stats-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            margin: 3rem 0;
+        }
+        .stat-box {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem 2.5rem;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+            min-width: 180px;
+        }
+        .stat-box i {
+            font-size: 2.3rem;
+            color: #1a5e2c;
+            margin-bottom: 0.5rem;
+        }
+        .stat-box h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1a5e2c;
+        }
+
+        /* personal reflection */
+        .reflection {
+            background: #f3f7f1;
+            border-radius: 24px;
+            padding: 2rem 2.5rem;
+            margin: 2rem 0;
+            border-left: 6px solid #1a5e2c;
+        }
+        .reflection h3 {
+            color: #1a5e2c;
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            background: #0c2a16;
+            color: #cfd8cf;
+            padding: 3rem 0 1.5rem;
+            margin-top: 4rem;
+            border-radius: 40px 40px 0 0;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1.5rem;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 700px) {
+            .header-content { flex-direction: column; gap: 1rem; }
+            nav a { margin-left: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-seedling"></i> Kenya AgriTourism
+            </div>
+            <nav>
+                <a href="#">Home</a>
+                <a href="#places">Places</a>
+                <a href="#stats">Stats</a>
+                <a href="#opinion">My View</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <h1>Where Agriculture Meets Adventure</h1>
+            <p>Discover Kenya's most captivating agritourism destinations – from endless tea fields to fragrant spice farms.</p>
+        </div>
+    </section>
+
+    <main class="container">
+        <div class="intro-text">
+            <p>Kenya isn’t just about wildlife safaris. Its rich agricultural landscapes offer immersive travel experiences: pick tea with farmers in Kericho, stroll through flower greenhouses in Naivasha, or taste fresh mangoes in Makueni. This curated list blends official data with my personal travels – because seeing is believing.</p>
+        </div>
+
+        <!-- Places Grid -->
+        <h2 class="section-title" id="places"><i class="fas fa-map-pin"></i> Must‑visit Agri‑Tourism Spots</h2>
+        <div class="grid">
+            <!-- Kericho Tea -->
+            <div class="place-card">
+                <div class="card-img" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.2), transparent), url('https://images.unsplash.com/photo-1597317890913-d55a4a22f5c4?auto=format&fit=crop&w=800&q=80');">
+                    <span class="card-badge">Tea Trail</span>
+                </div>
+                <div class="card-body">
+                    <h3>Kericho Tea Plantations</h3>
+                    <div class="location"><i class="fas fa-location-dot"></i> Kericho County, Rift Valley</div>
+                    <p class="description">Rolling green carpets of tea bushes stretch as far as the eye can see. Guided tours through estates like Unilever Tea Kenya offer leaf‑plucking demos and factory visits.</p>
+                    <div class="data-point">
+                        <i class="fas fa-chart-bar"></i> Kenya produces 500,000+ metric tonnes of tea annually – Kericho accounts for over 25%.
+                    </div>
+                    <div class="opinion">
+                        <strong>My opinion:</strong> "Waking up to the mist over the tea fields is pure magic. The air smells fresh, and the farm-to-cup experience taught me more than any book."
+                    </div>
+                </div>
+            </div>
+
+            <!-- Naivasha Flower Farms -->
+            <div class="place-card">
+                <div class="card-img" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.2), transparent), url('https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=800&q=80');">
+                    <span class="card-badge">Flower Power</span>
+                </div>
+                <div class="card-body">
+                    <h3>Naivasha Flower Farms</h3>
+                    <div class="location"><i class="fas fa-location-dot"></i> Naivasha, Nakuru County</div>
+                    <p class="description">Visit world‑class flower farms like Oserian and Flamingo. Walk inside cooled greenhouses, learn about sustainable floriculture, and see roses bound for Europe.</p>
+                    <div class="data-point">
+                        <i class="fas fa-chart-bar"></i> Kenya is the 3rd largest flower exporter globally, earning over KSh 120 billion in 2024.
+                    </div>
+                    <div class="opinion">
+                        <strong>My opinion:</strong> "I never knew the effort behind a single rose. The combination of Lake Naivasha’s beauty and the colourful greenhouses makes this a top weekend trip."
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kiambu Coffee -->
+            <div class="place-card">
+                <div class="card-img" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.2), transparent), url('https://images.unsplash.com/photo-1611854779393-1b2c5d6d1a3e?auto=format&fit=crop&w=800&q=80');">
+                    <span class="card-badge">Coffee Culture</span>
+                </div>
+                <div class="card-body">
+                    <h3>Kiambu Coffee Estates</h3>
+                    <div class="location"><i class="fas fa-location-dot"></i> Kiambu County, Central Kenya</div>
+                    <p class="description">Only minutes from Nairobi, Kiambu’s smallholder coffee farms offer intimate tours. Learn from farmers, roast your own beans, and enjoy a cup overlooking the plantations.</p>
+                    <div class="data-point">
+                        <i class="fas fa-chart-bar"></i> Coffee supports 700,000+ smallholder farmers; Kiambu produces some of the finest AA beans.
+                    </div>
+                    <div class="opinion">
+                        <strong>My opinion:</strong> "The aroma alone is worth the trip. I met a 70‑year‑old farmer who told me the secret is patience – just like the perfect brew."
+                    </div>
+                </div>
+            </div>
+
+            <!-- Makueni Mango -->
+            <div class="place-card">
+                <div class="card-img" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.2), transparent), url('https://images.unsplash.com/photo-1601493700639-9b16f0f2b4a6?auto=format&fit=crop&w=800&q=80');">
+                    <span class="card-badge">Fruit Basket</span>
+                </div>
+                <div class="card-body">
+                    <h3>Makueni Mango Orchards</h3>
+                    <div class="location"><i class="fas fa-location-dot"></i> Makueni County, Eastern Kenya</div>
+                    <p class="description">Makueni is Kenya’s mango capital. During harvest season (Nov–Feb), join farm tours, taste fresh mangoes, and learn about solar drying and juice processing.</p>
+                    <div class="data-point">
+                        <i class="fas fa-chart-bar"></i> Makueni produces 30% of Kenya’s mangoes; agritourism initiatives have increased farmer incomes by 40%.
+                    </div>
+                    <div class="opinion">
+                        <strong>My opinion:</strong> "The sweetness of a Makueni apple mango right off the tree is unmatched. This region proves agriculture can be both delicious and profitable."
+                    </div>
+                </div>
+            </div>
+
+            <!-- Laikipia Ranches -->
+            <div class="place-card">
+                <div class="card-img" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.2), transparent), url('https://images.unsplash.com/photo-1534177616072-8f4d7a1b8f6c?auto=format&fit=crop&w=800&q=80');">
+                    <span class="card-badge">Conservancy</span>
+                </div>
+                <div class="card-body">
+                    <h3>Ol Pejeta Conservancy</h3>
+                    <div class="location"><i class="fas fa-location-dot"></i> Laikipia County</div>
+                    <p class="description">A unique blend of wildlife tourism and cattle ranching. Tour the integrated livestock programme, see how Boran cattle coexist with rhinos, and enjoy luxury eco‑lodges.</p>
+                    <div class="data-point">
+                        <i class="fas fa-chart-bar"></i> Over 6,000 head of Boran cattle are managed alongside endangered species – a model of sustainable land use.
+                    </div>
+                    <div class="opinion">
+                        <strong>My opinion:</strong> "This place changed how I view farming. Seeing cattle and rhinos on the same land proved that conservation and agriculture can thrive together."
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coastal Spice Farms -->
+            <div class="place-card">
+                <div class="card-img" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.2), transparent), url('https://images.unsplash.com/photo-1598518619749-6c4663c2b7ab?auto=format&fit=crop&w=800&q=80');">
+                    <span class="card-badge">Spice Route</span>
+                </div>
+                <div class="card-body">
+                    <h3>Coastal Spice & Coconut Farms</h3>
+                    <div class="location"><i class="fas fa-location-dot"></i> Kilifi & Kwale Counties</div>
+                    <p class="description">Visit clove, cinnamon, and coconut plantations along the Swahili coast. Many farms offer cooking classes and tours that end with a Swahili lunch under palm trees.</p>
+                    <div class="data-point">
+                        <i class="fas fa-chart-bar"></i> Coconut farming supports 100,000+ coastal households; spice tours are growing at 15% annually.
+                    </div>
+                    <div class="opinion">
+                        <strong>My opinion:</strong> "I learned to crack a coconut with my bare hands – the guides are amazing. The fusion of food, culture, and agriculture here is unforgettable."
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <h2 class="section-title" id="stats"><i class="fas fa-database"></i> Agriculture & Tourism by Numbers</h2>
+        <div class="stats-row">
+            <div class="stat-box">
+                <i class="fas fa-tractor"></i>
+                <h3>33%</h3>
+                <p>of GDP from agriculture</p>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-suitcase"></i>
+                <h3>2.5M</h3>
+                <p>tourists visited Kenya in 2025</p>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-leaf"></i>
+                <h3>60+</h3>
+                <p>agritourism sites documented</p>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-hand-holding-heart"></i>
+                <h3>70%</h3>
+                <p>of rural jobs linked to farming</p>
+            </div>
+        </div>
+
+        <!-- Personal overall reflection -->
+        <div class="reflection" id="opinion">
+            <h3><i class="fas fa-user-edit"></i> Benson Maina’s Final Take</h3>
+            <p>Having traveled across Kenya documenting these destinations, I’m convinced that agritourism is the missing link between our agricultural heritage and the modern travel economy. Too many tourists breeze past tea and coffee regions on their way to safaris without realising the rich stories and hands‑on experiences waiting there. My data shows that farmers who open their gates to visitors can triple their income – and tourists leave with a deeper connection to the land. This website is my contribution to that vision. <strong>Agritourism is not just a niche; it’s the future of Kenyan travel.</strong></p>
+        </div>
+
+        <!-- Contact / collaboration -->
+        <div id="contact" style="text-align: center; margin: 3rem 0;">
+            <h2 style="color:#1a5e2c;">Get in touch</h2>
+            <p style="margin-bottom:1.5rem;">Want to feature your farm or suggest a location? Reach out.</p>
+            <a href="mailto:benson.maina@agritourism.co.ke" style="background:#1a5e2c; color:white; padding:0.8rem 2rem; border-radius:40px; text-decoration:none; font-weight:600;"><i class="fas fa-envelope"></i> Email Benson</a>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>Kenya AgriTourism Gems</h4>
+                    <p>Curated by an independent travel & agriculture enthusiast. Always verify opening hours before visiting.</p>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <p><a href="#" style="color:#b8cfc4;">All places</a></p>
+                    <p><a href="#" style="color:#b8cfc4;">Farmers' resources</a></p>
+                </div>
+                <div>
+                    <h4>Disclaimer</h4>
+                    <p>This site is not affiliated with any government agency. Data is sourced from public reports and personal experience.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Kenya AgriTourism Gems. All rights reserved. | <strong>Created and developed by Benson Maina</strong></p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
